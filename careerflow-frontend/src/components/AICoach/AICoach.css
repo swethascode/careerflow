@@ -277,3 +277,70 @@
     transform: translateY(-12px);
   }
 }
+@media (max-width: 1000px) {
+  .ai-coach {
+    width: calc(100% - 40px);
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ai-coach__chat,
+  .ai-coach__content {
+    width: 100%;
+  }
+
+  .career-path {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-coach {
+    width: calc(100% - 24px);
+    margin-top: 45px;
+  }
+
+  .ai-coach__chat {
+    min-height: auto;
+    padding: 28px 18px;
+    border-radius: 32px;
+  }
+
+  .ai-coach__label {
+    max-width: 100%;
+    padding: 12px 18px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .ai-coach__question {
+    width: 88%;
+    margin: 18px 0 0 auto;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .ai-coach__answer {
+    max-width: 92%;
+    min-height: auto;
+    padding: 16px 48px 16px 16px;
+    font-size: 13px;
+  }
+
+  .ai-coach__content {
+    text-align: center;
+  }
+
+  .ai-coach__content h2 {
+    font-size: 29px;
+  }
+
+  .ai-coach__content > p {
+    font-size: 15px;
+  }
+
+  .ai-coach__content ul {
+    display: inline-block;
+    text-align: left;
+  }
+}

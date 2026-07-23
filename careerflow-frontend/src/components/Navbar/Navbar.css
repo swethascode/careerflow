@@ -1,0 +1,121 @@
+.navbar {
+  width: min(94%, 1440px);
+  height: 82px;
+  margin: 24px auto;
+  padding: 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position:relative;
+  overflow:hidden ;
+
+  background: linear-gradient(
+  135deg,
+  rgba(255, 255, 255, 0.72),
+  rgba(255, 255, 255, 0.34)
+);
+border-radius: 20px;
+border: 1px solid rgba(255, 255, 255, 0.3);
+
+box-shadow:
+  inset 0 1px 0 rgba(255, 255, 255, 0.95),
+  inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+  0 18px 40px rgba(2, 56, 89, 0.18);
+
+opacity: 1;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #011c40;
+  text-decoration: none;
+  font-family: "Sora", sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.navbar__logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 15px;
+  background: linear-gradient(145deg, #54acbf, #023859);
+}
+
+.navbar__links {
+  display: flex;
+  margin-left: auto;
+  margin-right: 25px;
+  gap: 40px;
+}
+
+.navbar__links a {
+  color: #011c40;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.navbar__links a:hover {
+  color: #26658c;
+}
+
+.navbar__button {
+  min-width: 145px;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  color: white;
+  background: #011c40;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(1, 28, 64, 0.2);
+}
+
+.navbar__button:hover {
+  background: #023859;
+}
+
+@media (max-width: 960px) {
+  .navbar__links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .navbar__brand {
+    font-size: 21px;
+  }
+
+  .navbar__button {
+    min-width: 110px;
+  }
+}
+.navbar::before{
+  content: "";
+  position:absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255,255,255,0.42),
+    transparent 42%
+  );
+}
+.navbar__brand,
+.navbar__links,
+.navbar__button {
+  position: relative;
+  z-index: 1;
+}

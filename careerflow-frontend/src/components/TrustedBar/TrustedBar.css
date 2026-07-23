@@ -1,0 +1,57 @@
+.trusted-bar{
+  width:min(86%,1260px);
+  min-height:82px;
+
+  margin:-40px auto 0;
+ 
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position : relative;
+  z-index :5;
+
+  background: linear-gradient(
+    135deg,
+    #c7e8fe 0%,
+    #f2f9fe 99%
+  );
+
+  border-radius:22px;
+
+  box-shadow:
+  0 20px 40px rgba(2,56,89,.18);
+
+  overflow:hidden;
+}
+
+.benefit-item{
+  flex:1;
+
+  text-align:center;
+
+  color:#1c3d58;
+
+  font-size:16px;
+
+  font-weight:600;
+
+  padding:28px 20px;
+
+  position:relative;
+}
+
+.benefit-item:not(:last-child)::after{
+  content:"";
+
+  position:absolute;
+
+  right:0;
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:1px;
+  height:32px;
+
+  background:rgba(255,255,255,.25);
+}

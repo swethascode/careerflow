@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap");
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #011c40;
+  background: #eefaff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(84, 172, 191, 0.5),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 12% 35%,
+      rgba(167, 235, 242, 0.75),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 78% 70%,
+      rgba(38, 101, 140, 0.2),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #f7fcfd 0%, #dff6fb 50%, #ccecf5 100%);
+}
+
+button,
+a {
+  font: inherit;
+}

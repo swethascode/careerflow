@@ -1,6 +1,7 @@
 .hero {
   width: min(94%, 1440px);
   min-height: 720px;
+  margin-top: 18px;
   margin: 0 auto;
   padding: 58px 52px;
   display: grid;

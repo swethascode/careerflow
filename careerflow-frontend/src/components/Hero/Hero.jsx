@@ -1,5 +1,7 @@
+import {Link} from "react-router-dom";
 import Dashboard from "../Dashboard/Dashboard";
 import "./Hero.css";
+
 
 function Hero() {
   return (
@@ -24,9 +26,10 @@ function Hero() {
         </p>
 
         <div className="hero__buttons">
-          <button className="hero__primary">
-            Get Started Free <span>→</span>
-          </button>
+          <Link to="/signup" className="hero__primary">
+  Get Started Free
+  <span aria-hidden="true">→</span>
+</Link>
 
           <button className="hero__secondary">
             Watch Demo <span>▶</span>

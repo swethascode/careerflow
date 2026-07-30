@@ -1,7 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap");
+
 html{
   scroll-behavior: smooth;
 }
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap");
 
 :root {
   font-family: "Inter", sans-serif;
@@ -52,4 +53,87 @@ body {
 button,
 a {
   font: inherit;
+}
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+  background: #081426;
+}
+
+:root[data-theme="dark"] .settings-page,
+:root[data-theme="dark"] .analytics-page,
+:root[data-theme="dark"] .coach-page,
+:root[data-theme="dark"] .interviews-page {
+  background: #0d1b2f;
+}
+
+:root[data-theme="dark"] .settings-card,
+:root[data-theme="dark"] .analytics-card,
+:root[data-theme="dark"] .coach-chat,
+:root[data-theme="dark"] .coach-side-card {
+  background: #12233a;
+
+  border-color: #243953;
+
+  color: #f4f7fb;
+}
+:root[data-theme="dark"] .dashboard-page,
+:root[data-theme="dark"] .applications-page,
+:root[data-theme="dark"] .interviews-page,
+:root[data-theme="dark"] .coach-page,
+:root[data-theme="dark"] .analytics-page,
+:root[data-theme="dark"] .settings-page {
+  background: #0d1b2f;
+  color: #f4f7fb;
+}
+:root[data-theme="dark"] .dashboard-page article,
+:root[data-theme="dark"] .dashboard-page section {
+  background-color: #12233a;
+  border-color: #243953;
+}
+:root[data-theme="dark"] .applications-page article,
+:root[data-theme="dark"] .applications-page section {
+  background-color: #12233a;
+  border-color: #243953;
+}
+:root[data-theme="dark"] .dashboard-page h1,
+:root[data-theme="dark"] .dashboard-page h2,
+:root[data-theme="dark"] .dashboard-page h3,
+:root[data-theme="dark"] .applications-page h1,
+:root[data-theme="dark"] .applications-page h2,
+:root[data-theme="dark"] .applications-page h3,
+:root[data-theme="dark"] .interviews-page h1,
+:root[data-theme="dark"] .interviews-page h2,
+:root[data-theme="dark"] .interviews-page h3,
+:root[data-theme="dark"] .coach-page h1,
+:root[data-theme="dark"] .coach-page h2,
+:root[data-theme="dark"] .coach-page h3,
+:root[data-theme="dark"] .analytics-page h1,
+:root[data-theme="dark"] .analytics-page h2,
+:root[data-theme="dark"] .analytics-page h3,
+:root[data-theme="dark"] .settings-page h1,
+:root[data-theme="dark"] .settings-page h2,
+:root[data-theme="dark"] .settings-page h3 {
+  color: #f5f8ff;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root {
+  background: #0d1b2f;
+  color: #f5f8ff;
+}
+
+html[data-theme="dark"] #root > div {
+  background-color: #0d1b2f !important;
+  color: #f5f8ff;
+}
+html[data-theme="dark"] article,
+html[data-theme="dark"] main section {
+  border-color: #243953;
 }

@@ -198,5 +198,208 @@ body{
 }
 .app{
   min-height: 100vh;
-  overflow-x: hidden;
+  padding-top: 28px;
+}
+/* =========================================
+   CAREERFLOW - SAME SIDEBAR COLOR EVERYWHERE
+   ========================================= */
+
+.dash-sidebar,
+.cf-sidebar,
+.resume-sidebar,
+.coach-sidebar,
+.interviews-sidebar,
+.analytics-sidebar,
+.settings-sidebar {
+  background: linear-gradient(
+    180deg,
+    #09234d 0%,
+    #0a3769 55%,
+    #075583 100%
+  ) !important;
+}
+
+/* =========================================
+   CAREERFLOW - SIDEBAR WHITE TEXT & ICONS
+   ========================================= */
+
+.dash-sidebar,
+.cf-sidebar,
+.resume-sidebar,
+.coach-sidebar,
+.interviews-sidebar,
+.analytics-sidebar,
+.settings-sidebar {
+  color: #ffffff !important;
+}
+
+/* All text */
+.dash-sidebar p,
+.dash-sidebar span,
+.dash-sidebar h1,
+.dash-sidebar h2,
+.dash-sidebar h3,
+.cf-sidebar p,
+.cf-sidebar span,
+.cf-sidebar h1,
+.cf-sidebar h2,
+.cf-sidebar h3,
+.resume-sidebar p,
+.resume-sidebar span,
+.resume-sidebar h1,
+.resume-sidebar h2,
+.resume-sidebar h3,
+.coach-sidebar p,
+.coach-sidebar span,
+.coach-sidebar h1,
+.coach-sidebar h2,
+.coach-sidebar h3,
+.interviews-sidebar p,
+.interviews-sidebar span,
+.interviews-sidebar h1,
+.interviews-sidebar h2,
+.interviews-sidebar h3,
+.analytics-sidebar p,
+.analytics-sidebar span,
+.analytics-sidebar h1,
+.analytics-sidebar h2,
+.analytics-sidebar h3,
+.settings-sidebar p,
+.settings-sidebar span,
+.settings-sidebar h1,
+.settings-sidebar h2,
+.settings-sidebar h3 {
+  color: #ffffff !important;
+}
+
+/* Links */
+.dash-sidebar a,
+.cf-sidebar a,
+.resume-sidebar a,
+.coach-sidebar a,
+.interviews-sidebar a,
+.analytics-sidebar a,
+.settings-sidebar a {
+  color: #ffffff !important;
+}
+
+/* Lucide icons */
+.dash-sidebar svg,
+.cf-sidebar svg,
+.resume-sidebar svg,
+.coach-sidebar svg,
+.interviews-sidebar svg,
+.analytics-sidebar svg,
+.settings-sidebar svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* =========================================
+   CAREERFLOW SIDEBAR - FINAL ACTIVE STYLE
+   ========================================= */
+
+/* NORMAL LINKS */
+.dash-sidebar a,
+.cf-sidebar a,
+.resume-sidebar a,
+.coach-sidebar a,
+.interviews-sidebar a,
+.analytics-sidebar a,
+.settings-sidebar a {
+  color: #ffffff !important;
+}
+
+/* HOVER */
+.dash-sidebar a:hover,
+.cf-sidebar a:hover,
+.resume-sidebar a:hover,
+.coach-sidebar a:hover,
+.interviews-sidebar a:hover,
+.analytics-sidebar a:hover,
+.settings-sidebar a:hover {
+  background: rgba(28, 133, 194, 0.45) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+/* ACTIVE LINK — catches analytics-nav-active,
+   settings-nav-active, etc. */
+.dash-sidebar a[class*="active"],
+.cf-sidebar a[class*="active"],
+.resume-sidebar a[class*="active"],
+.coach-sidebar a[class*="active"],
+.interviews-sidebar a[class*="active"],
+.analytics-sidebar a[class*="active"],
+.settings-sidebar a[class*="active"] {
+  background: linear-gradient(
+    90deg,
+    #1475b5 0%,
+    #238cc7 100%
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-radius: 10px !important;
+}
+
+/* ACTIVE TEXT */
+.dash-sidebar a[class*="active"] span,
+.cf-sidebar a[class*="active"] span,
+.resume-sidebar a[class*="active"] span,
+.coach-sidebar a[class*="active"] span,
+.interviews-sidebar a[class*="active"] span,
+.analytics-sidebar a[class*="active"] span,
+.settings-sidebar a[class*="active"] span {
+  color: #ffffff !important;
+}
+
+/* ACTIVE ICON */
+.dash-sidebar a[class*="active"] svg,
+.cf-sidebar a[class*="active"] svg,
+.resume-sidebar a[class*="active"] svg,
+.coach-sidebar a[class*="active"] svg,
+.interviews-sidebar a[class*="active"] svg,
+.analytics-sidebar a[class*="active"] svg,
+.settings-sidebar a[class*="active"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+/* =========================================
+   CAREERFLOW - STANDARD SIDEBAR WIDTH
+   ========================================= */
+
+.dash-sidebar,
+.cf-sidebar,
+.resume-sidebar,
+.coach-sidebar,
+.interviews-sidebar,
+.analytics-sidebar,
+.settings-sidebar {
+  width: 235px !important;
+  min-width: 235px !important;
+  max-width: 235px !important;
+
+  flex-shrink: 0;
+}
+.resume-sidebar a,
+.resume-sidebar button {
+  font-size: 13px !important;
+  font-weight: 500;
+}
+
+.resume-sidebar span,
+.resume-sidebar p {
+  font-size: 13px;
+}
+.dash-sidebar a[class*="profile"],
+.cf-sidebar a[class*="profile"],
+.resume-sidebar a[class*="profile"],
+.Coach-sidebar a[class*="profile"],
+.interviews-sidebar a[class*="profile"],
+.analytics-sidebar a[class*="profile"],
+.settings-sidebar a[class*="profile"] {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }

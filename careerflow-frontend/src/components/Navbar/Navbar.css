@@ -69,13 +69,25 @@ opacity: 1;
 .navbar__button {
   min-width: 145px;
   height: 50px;
-  border: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   border-radius: 14px;
+
   color: white;
+  text-decoration: none;
+
   background: #011c40;
+
   font-weight: 600;
-  cursor: pointer;
+
   box-shadow: 0 10px 24px rgba(1, 28, 64, 0.2);
+}
+
+.navbar__button:hover {
+  background: #023859;
 }
 
 .navbar__button:hover {
@@ -154,6 +166,7 @@ opacity: 1;
 .navbar__brand,
 .navbar__logo
 .navbar__links,
+.navbar__signin,
 .navbar__button {
   position: relative;
   z-index: 1;
@@ -178,4 +191,17 @@ opacity: 1;
     height: 40px;
     font-size: 13px;
   }
+}
+.navbar__signin {
+  position: relative;
+  z-index: 1;
+
+  color: #011c40;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar__signin:hover {
+  color: #26658c;
 }

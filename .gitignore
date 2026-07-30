@@ -6,3 +6,6 @@ db.sqlite3
 media/
 .vscode/
 .idea/
+
+careerflow-backend/staticfiles/
+careerflow-frontend/dist/

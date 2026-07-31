@@ -246,7 +246,7 @@ def interviews_api(request):
 @permission_classes([IsAuthenticated])
 def interview_detail_api(request, pk):
     try:
-        interview = Interview.objects.get(pk=pk, User=request.user,)
+        interview = Interview.objects.get(pk=pk, user=request.user,)
     except Interview.DoesNotExist:
         return Response(
             {"message": "Interview not found."},
@@ -261,7 +261,7 @@ def interview_detail_api(request, pk):
 
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data)
+            return Response(serializer.data, status=status.HTTP_200_OK,)
 
         return Response(
             serializer.errors,

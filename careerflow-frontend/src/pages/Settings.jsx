@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../api";
 
 import {
   LayoutDashboard,
@@ -61,19 +62,20 @@ function Settings() {
     }
   });
 
-  useEffect(() => {
+ useEffect(() => {
   async function loadProfile() {
     const token = localStorage.getItem(
-  "careerflow-token"
-);
+      "careerflow-token"
+    );
+
     try {
       const response = await fetch(
         `${API_BASE_URL}/api/profile/`,
-         {
-    headers: {
-      Authorization: `Token ${token}`,
-    },
-  }
+        {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        }
       );
 
       if (!response.ok) {
@@ -82,11 +84,38 @@ function Settings() {
         );
       }
 
-      useEffect(() => {
+      const data = await response.json();
+
+      const loadedProfile = {
+        name: data.name || "User",
+        email: data.email || "",
+        role: data.role || "Job Seeker",
+      };
+
+      setProfile(loadedProfile);
+
+      localStorage.setItem(
+        "careerflow-user",
+        JSON.stringify(loadedProfile)
+      );
+    } catch (error) {
+      console.error(
+        "Profile load failed:",
+        error
+      );
+    }
+  }
+
+  loadProfile();
+}, []);
+
+
+useEffect(() => {
   async function loadPreferences() {
     const token = localStorage.getItem(
-  "careerflow-token"
-);
+      "careerflow-token"
+    );
+
     try {
       const response = await fetch(
         `${API_BASE_URL}/api/preferences/`,
@@ -120,31 +149,6 @@ function Settings() {
   }
 
   loadPreferences();
-}, []);
-
-      const data = await response.json();
-
-      const loadedProfile = {
-        name: data.name || "User",
-        email: data.email || "",
-        role: data.role || "Job Seeker",
-      };
-
-      setProfile(loadedProfile);
-
-      localStorage.setItem(
-        "careerflow-user",
-        JSON.stringify(loadedProfile)
-      );
-    } catch (error) {
-      console.error(
-        "Profile load failed:",
-        error
-      );
-    }
-  }
-
-  loadProfile();
 }, []);
 
   const [preferences, setPreferences] = useState(() => {
@@ -327,8 +331,9 @@ function Settings() {
 
  async function clearCareerFlowData() {
   const token = localStorage.getItem(
-  "careerflow-token"
-);
+    "careerflow-token"
+  );
+
   const confirmed = window.confirm(
     "Clear CareerFlow activity data? Applications, interviews, resume analysis and AI Coach history will be removed."
   );
@@ -340,18 +345,30 @@ function Settings() {
       `${API_BASE_URL}/api/clear-data/`,
       {
         method: "DELETE",
-          headers: {
-    Authorization: `Token ${token}`,
-  },
+        headers: {
+          Authorization: `Token ${token}`,
+        },
       }
     );
 
-    const data = await response.json();
+    let data = {};
+
+    try {
+      data = await response.json();
+    } catch {
+      data = {};
+    }
 
     if (!response.ok) {
+      console.error(
+        "Clear data API error:",
+        response.status,
+        data
+      );
+
       showMessage(
         data.message ||
-          "Could not clear CareerFlow data."
+          `Could not clear CareerFlow data (${response.status}).`
       );
 
       return;
@@ -372,11 +389,12 @@ function Settings() {
     });
 
     showMessage(
-      "CareerFlow activity data cleared."
+      data.message ||
+        "CareerFlow activity data cleared."
     );
   } catch (error) {
     console.error(
-      "Clear data failed:",
+      "Clear data request failed:",
       error
     );
 
@@ -451,8 +469,7 @@ function handleLogout() {
     "careerflow-authenticated"
   );
 
-  // Remove account-specific cached resume data
-  localStorage.removeItem(
+    localStorage.removeItem(
     "careerflow-resume-analysis"
   );
 

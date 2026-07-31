@@ -265,15 +265,28 @@ async function handleAddInterview(event) {
     `${formData.date}T${formData.time}`
   ).toISOString();
 
-  const payload = {
-    company: formData.company.trim(),
-    role: formData.role.trim(),
-    interview_type: formData.type,
-    scheduled_at: scheduledAt,
-    platform:
-      formData.platform.trim() || "Not specified",
-  };
+  const existingInterview =
+  editingId !== null
+    ? interviews.find(
+        (interview) =>
+          interview.id === editingId
+      )
+    : null;
 
+  const payload = {
+  company: formData.company.trim(),
+  role: formData.role.trim(),
+  interview_type: formData.type,
+  scheduled_at: scheduledAt,
+  platform:
+    formData.platform.trim() ||
+    "Not specified",
+};
+
+if (existingInterview?.application) {
+  payload.application =
+    existingInterview.application;
+}
   console.log("Sending interview:", payload);
 
   try {
@@ -285,7 +298,7 @@ async function handleAddInterview(event) {
     const response = await fetch(url, {
       method:
         editingId !== null
-          ? "PATCH"
+          ? "PUT"
           : "POST",
 
       headers: {

@@ -156,7 +156,7 @@ const [jobMatch, setJobMatch] = useState(null);
         "careerflow-token"
       );
   const response = await fetch(
-    "http://127.0.0.1:8000/api/resume-analyses/",
+    `${API_BASE_URL}/api/resume-analyses/`,
     {
       method: "POST",
       headers: {

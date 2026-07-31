@@ -60,7 +60,7 @@ const [showNotifications, setShowNotifications] = useState(false);
         interviewsResponse,
       ] = await Promise.all([
         fetch(
-          "http://127.0.0.1:8000/api/applications/",
+          `${API_BASE_URL}/api/applications/`,
           {
             headers: {
               Authorization: `Token ${token}`,
@@ -69,7 +69,7 @@ const [showNotifications, setShowNotifications] = useState(false);
         ),
 
         fetch(
-          "http://127.0.0.1:8000/api/interviews/",
+          `${API_BASE_URL}/api/interviews/`,
           {
             headers: {
               Authorization: `Token ${token}`,
@@ -130,7 +130,7 @@ useEffect(() => {
 );
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/resume-analyses/",
+        `${API_BASE_URL}/api/resume-analyses/`,
         {
           header: {
             Authorization: `Token ${token}`,

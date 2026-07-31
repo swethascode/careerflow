@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "./Login.css";
@@ -66,7 +67,7 @@ async function handleLogin(event) {
 
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/login/",
+      `${API_BASE_URL}/api/login/`,
       {
         method: "POST",
 

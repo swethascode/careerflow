@@ -111,7 +111,7 @@ useEffect(() => {
 );
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/interviews/",
+        `${API_BASE_URL}/api/interviews/`,
         {
         headers: {
           Authorization: `Token ${token}`,
@@ -277,8 +277,8 @@ async function handleAddInterview(event) {
   try {
     const url =
       editingId !== null
-        ? `http://127.0.0.1:8000/api/interviews/${editingId}/`
-        : "http://127.0.0.1:8000/api/interviews/";
+        ? `${API_BASE_URL}/api/interviews/${editingId}/`
+        : `${API_BASE_URL}/api/interviews/`;
 
     const response = await fetch(url, {
       method:
@@ -448,7 +448,7 @@ async function handleDeleteInterview(id) {
   );
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/api/interviews/${id}/`,
+      `${API_BASE_URL}/api/interviews/${id}/`,
       {
         method: "DELETE",
         headers: {

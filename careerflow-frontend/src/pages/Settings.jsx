@@ -68,7 +68,7 @@ function Settings() {
 );
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/profile/",
+        `${API_BASE_URL}/api/profile/`,
          {
     headers: {
       Authorization: `Token ${token}`,
@@ -89,7 +89,7 @@ function Settings() {
 );
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/preferences/",
+        `${API_BASE_URL}/api/preferences/`,
         {
           headers: {
             Authorization: `Token ${token}`,
@@ -220,7 +220,7 @@ function Settings() {
   );
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/profile/",
+      `${API_BASE_URL}/api/profile/`,
       {
         method: "PUT",
 
@@ -278,7 +278,7 @@ function Settings() {
 );
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/preferences/",
+      `${API_BASE_URL}/api/preferences/`,
       {
         method: "PUT",
 
@@ -337,7 +337,7 @@ function Settings() {
 
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/clear-data/",
+      `${API_BASE_URL}/api/clear-data/`,
       {
         method: "DELETE",
           headers: {
@@ -399,7 +399,7 @@ function Settings() {
 
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/reset-account/",
+      `${API_BASE_URL}/api/reset-account/`,
       {
         method: "DELETE",
         headers: {

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../api";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -84,7 +85,7 @@ const [showNotifications, setShowNotifications] =
 );
 
 const response = await fetch(
-  "http://127.0.0.1:8000/api/applications/",
+  `${API_BASE_URL}/api/applications/`,
   {
     headers: {
       Authorization: `Token ${token}`,
@@ -203,7 +204,7 @@ async function syncInterviewFromApplication(application) {
   );
   try {
     const response = await fetch(
-      "http://127.0.0.1:8000/api/interviews/",
+      `${API_BASE_URL}/api/interviews/`,
       {
         headers: {
           Authorization: `Token ${token}`,
@@ -247,7 +248,7 @@ async function syncInterviewFromApplication(application) {
       // Already exists -> update
       if (linkedInterview) {
         await fetch(
-          `http://127.0.0.1:8000/api/interviews/${linkedInterview.id}/`,
+          `${API_BASE_URL}/api/interviews/${linkedInterview.id}/`,
           {
             method: "PUT",
 
@@ -265,7 +266,7 @@ async function syncInterviewFromApplication(application) {
 
       // Doesn't exist -> create
       await fetch(
-        "http://127.0.0.1:8000/api/interviews/",
+        `${API_BASE_URL}/api/interviews/`,
         {
           method: "POST",
 
@@ -284,7 +285,7 @@ async function syncInterviewFromApplication(application) {
     // Application moved away from Interview
     if (linkedInterview) {
       await fetch(
-        `http://127.0.0.1:8000/api/interviews/${linkedInterview.id}/`,
+        `${API_BASE_URL}/api/interviews/${linkedInterview.id}/`,
         {
           method: "DELETE",
           headers: {
@@ -327,7 +328,7 @@ async function syncInterviewFromApplication(application) {
   try {
     if (editingId !== null) {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/applications/${editingId}/`,
+        `${API_BASE_URL}/api/applications/${editingId}/`,
         {
           method: "PUT",
           headers: {
@@ -378,7 +379,7 @@ async function syncInterviewFromApplication(application) {
 );
     } else {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/applications/",
+        `${API_BASE_URL}/api/applications/`,
         {
           method: "POST",
           headers: {
@@ -439,7 +440,7 @@ async function syncInterviewFromApplication(application) {
   );
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/api/applications/${id}/`,
+      `${API_BASE_URL}/api/applications/${id}/`,
       {
         method: "DELETE",
         headers: {

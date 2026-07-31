@@ -285,7 +285,7 @@ async function handleAddInterview(event) {
     const response = await fetch(url, {
       method:
         editingId !== null
-          ? "PUT"
+          ? "PATCH"
           : "POST",
 
       headers: {

@@ -202,6 +202,7 @@ async function syncInterviewFromApplication(application) {
   const token = localStorage.getItem(
     "careerflow-token"
   );
+
   try {
     const response = await fetch(
       `${API_BASE_URL}/api/interviews/`,
@@ -225,38 +226,31 @@ async function syncInterviewFromApplication(application) {
         interview.application === application.id
     );
 
-    // Application moved to Interview
     if (application.status === "Interview") {
       const payload = {
         application: application.id,
         company: application.company,
         role: application.role,
-
         interview_type:
           linkedInterview?.interview_type ||
           "Technical Interview",
-
         scheduled_at:
           linkedInterview?.scheduled_at ||
           null,
-
         platform:
           linkedInterview?.platform ||
           "Not specified",
       };
 
-      // Already exists -> update
       if (linkedInterview) {
         await fetch(
           `${API_BASE_URL}/api/interviews/${linkedInterview.id}/`,
           {
             method: "PUT",
-
             headers: {
               "Content-Type": "application/json",
               Authorization: `Token ${token}`,
             },
-
             body: JSON.stringify(payload),
           }
         );
@@ -264,33 +258,39 @@ async function syncInterviewFromApplication(application) {
         return;
       }
 
-      // Doesn't exist -> create
-      await fetch(
+      const createResponse = await fetch(
         `${API_BASE_URL}/api/interviews/`,
         {
           method: "POST",
-
           headers: {
             "Content-Type": "application/json",
             Authorization: `Token ${token}`,
           },
-
           body: JSON.stringify(payload),
         }
       );
 
+      if (!createResponse.ok) {
+        const errorData =
+          await createResponse.json();
+
+        console.error(
+          "Interview creation failed:",
+          errorData
+        );
+      }
+
       return;
     }
 
-    // Application moved away from Interview
     if (linkedInterview) {
       await fetch(
         `${API_BASE_URL}/api/interviews/${linkedInterview.id}/`,
         {
           method: "DELETE",
           headers: {
-  Authorization: `Token ${token}`,
-},
+            Authorization: `Token ${token}`,
+          },
         }
       );
     }
@@ -1138,8 +1138,8 @@ function handleTopSearch(event) {
                   placeholder="Example: Bengaluru or Remote"
                 />
               </label>
-              <lable>
-                job Source
+              <label>
+                Job Source
 
                 <select
                   name="source"
@@ -1153,7 +1153,7 @@ function handleTopSearch(event) {
                     <option>Indeed</option>
                     <option>Other</option>
                 </select>
-              </lable>
+              </label>
 
               <label>
                 Status

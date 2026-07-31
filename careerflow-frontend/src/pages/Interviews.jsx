@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../api";
 import {
   useEffect,
   useMemo,
@@ -31,6 +32,7 @@ import {
 } from "lucide-react";
 
 import "./Interviews.css";
+
 
 function Interviews() {
     const navigate = useNavigate();

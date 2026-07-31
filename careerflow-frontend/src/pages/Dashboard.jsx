@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import "./Dashboard.css";
+import { API_BASE_URL } from "../api";
 
 function Dashboard() {
     const navigate = useNavigate();
@@ -93,7 +94,13 @@ const [showNotifications, setShowNotifications] = useState(false);
       const interviewsData =
         await interviewsResponse.json();
 
-      setApplications(applicationsData);
+     setApplications(
+  applicationsData.map((item) => ({
+    ...item,
+    createdAt: item.created_at,
+    updatedAt: item.updated_at,
+  }))
+);
 
       setInterviews(
         interviewsData.map((item) => ({
@@ -132,7 +139,7 @@ useEffect(() => {
       const response = await fetch(
         `${API_BASE_URL}/api/resume-analyses/`,
         {
-          header: {
+          headers: {
             Authorization: `Token ${token}`,
           },
         }
@@ -179,14 +186,7 @@ useEffect(() => {
 }, []);
 
 
-   const interviewCount = useMemo(
-    () =>
-      applications.filter(
-        (application) => application.status === "Interview"
-      ).length,
-    [applications]
-  );
-
+   const interviewCount = interviews.length;
   const offerCount = useMemo(
     () =>
       applications.filter((application) => application.status === "Offer")

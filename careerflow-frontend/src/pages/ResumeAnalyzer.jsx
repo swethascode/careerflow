@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import {
@@ -26,6 +26,7 @@ import {
   } from "lucide-react";
 
 import "./ResumeAnalyzer.css";
+import { API_BASE_URL } from "../api";
 import * as pdfjsLib from "pdfjs-dist";
 import mammoth from "mammoth";
 
@@ -43,25 +44,14 @@ const [fileName, setFileName] = useState("");
 const [selectedFile, setSelectedFile] = useState(null);
 const [fileError, setFileError] = useState("");
 const [isAnalyzing, setIsAnalyzing] = useState(false);
-const [analysisComplete, setAnalysisComplete] = useState(() => {
-  return Boolean(
-    localStorage.getItem("careerflow-resume-analysis")
-  );
-});
+const [analysisComplete, setAnalysisComplete] =
+  useState(false);
 
-const [analysisResult, setAnalysisResult] = useState(() => {
-  const savedAnalysis = localStorage.getItem(
-    "careerflow-resume-analysis"
-  );
+const [analysisResult, setAnalysisResult] =
+  useState(null);
 
-  if (!savedAnalysis) return null;
-
-  try {
-    return JSON.parse(savedAnalysis);
-  } catch {
-    return null;
-  }
-});
+const [isLoadingAnalysis, setIsLoadingAnalysis] =
+  useState(true);
 const [analysisError, setAnalysisError] = useState("");
 const [jobDescription, setJobDescription] = useState("");
 const [jobMatch, setJobMatch] = useState(null);
@@ -86,6 +76,98 @@ const [jobMatch, setJobMatch] = useState(null);
     };
   }
 });
+
+useEffect(() => {
+  async function loadLatestAnalysis() {
+    const token = localStorage.getItem(
+      "careerflow-token"
+    );
+
+    if (!token) {
+      setAnalysisResult(null);
+      setAnalysisComplete(false);
+      setIsLoadingAnalysis(false);
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/resume-analyses/`,
+        {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "Could not load resume analysis."
+        );
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data) || data.length === 0) {
+        setAnalysisResult(null);
+        setAnalysisComplete(false);
+        return;
+      }
+
+      const latest = data[0];
+
+      const loadedResult = {
+        overallScore: latest.overall_score,
+        atsReadiness: latest.ats_readiness,
+        skillsScore: latest.skills_score,
+        experienceScore: latest.experience_score,
+        formattingScore: latest.formatting_score,
+        wordCount: latest.word_count,
+
+        breakdown: latest.breakdown || {
+          atsStructure: 0,
+          contentQuality: 0,
+          skillsScore: 0,
+          experienceScore: 0,
+          completenessScore: 0,
+        },
+
+        detectedSkills:
+          latest.detected_skills || [],
+
+        strengths:
+          latest.strengths || [],
+
+        issues:
+          latest.issues || [],
+
+        analyzedAt:
+          latest.analyzed_at || null,
+
+        fileName:
+          latest.file_name || "Resume",
+      };
+
+      setAnalysisResult(loadedResult);
+      setAnalysisComplete(true);
+      setFileName(
+        latest.file_name || ""
+      );
+    } catch (error) {
+      console.error(
+        "Resume analysis load failed:",
+        error
+      );
+
+      setAnalysisResult(null);
+      setAnalysisComplete(false);
+    } finally {
+      setIsLoadingAnalysis(false);
+    }
+  }
+
+  loadLatestAnalysis();
+}, []);
 
   function handleFileChange(event) {
   const file = event.target.files?.[0];
@@ -198,38 +280,6 @@ const [jobMatch, setJobMatch] = useState(null);
     error
   );
 }
-    localStorage.setItem(
-      "careerflow-resume-analysis",
-      JSON.stringify(savedResult)
-    );
-    const savedHistory = localStorage.getItem(
-  "careerflow-resume-history"
-);
-
-let resumeHistory = [];
-
-try {
-  resumeHistory = savedHistory
-    ? JSON.parse(savedHistory)
-    : [];
-} catch {
-  resumeHistory = [];
-}
-
-const historyEntry = {
-  id: Date.now(),
-  score: result.overallScore,
-  fileName: selectedFile.name,
-  analyzedAt: result.analyzedAt,
-};
-
-localStorage.setItem(
-  "careerflow-resume-history",
-  JSON.stringify([
-    ...resumeHistory,
-    historyEntry,
-  ])
-);
   } catch (error) {
     console.error(error);
 

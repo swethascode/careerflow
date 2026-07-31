@@ -451,6 +451,15 @@ function handleLogout() {
     "careerflow-authenticated"
   );
 
+  // Remove account-specific cached resume data
+  localStorage.removeItem(
+    "careerflow-resume-analysis"
+  );
+
+  localStorage.removeItem(
+    "careerflow-resume-history"
+  );
+
   navigate("/login", {
     replace: true,
   });

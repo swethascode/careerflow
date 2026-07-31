@@ -111,18 +111,52 @@ def signup_api(request):
 @api_view(["GET", "POST"])
 @permission_classes([IsAuthenticated])
 def applications_api(request):
+
     if request.method == "GET":
-        applications = Application.objects.object.filter(user=request.user).order_by("-created_at")
+        try:
+            applications = Application.objects.filter(
+                user=request.user
+            ).order_by("-created_at")
 
-        serializer = ApplicationSerializer(
-            applications,
-            many=True,
-        )
+            serializer = ApplicationSerializer(
+                applications,
+                many=True,
+            )
 
-        return Response(serializer.data)
+            return Response(serializer.data)
+
+        except Exception as error:
+            print(
+                "APPLICATION GET ERROR:",
+                repr(error),
+                flush=True,
+            )
+
+            return Response(
+                {
+                    "message": "Could not load applications.",
+                    "error": str(error),
+                },
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
 
     serializer = ApplicationSerializer(
         data=request.data
+    )
+
+    if serializer.is_valid():
+        serializer.save(
+            user=request.user
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+        )
+
+    return Response(
+        serializer.errors,
+        status=status.HTTP_400_BAD_REQUEST,
     )
 
     if serializer.is_valid():

@@ -364,66 +364,7 @@ def profile_api(request):
         "email": user.email,
         "role": profile.role,
     })
-@api_view(["GET", "PUT"])
-def profile_api(request):
-    user = User.objects.first()
 
-    if not user:
-        return Response(
-            {"message": "User not found."},
-            status=status.HTTP_404_NOT_FOUND,
-        )
-
-    profile, _ = UserProfile.objects.get_or_create(
-        user=user
-    )
-
-    if request.method == "GET":
-        return Response({
-            "name": user.first_name or user.username,
-            "email": user.email,
-            "role": profile.role,
-        })
-
-    name = request.data.get(
-        "name",
-        ""
-    ).strip()
-
-    email = request.data.get(
-        "email",
-        ""
-    ).strip()
-
-    role = request.data.get(
-        "role",
-        "Job Seeker"
-    ).strip()
-
-    if not name:
-        return Response(
-            {"message": "Name is required."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    if not email:
-        return Response(
-            {"message": "Email is required."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    user.first_name = name
-    user.email = email
-    user.save()
-
-    profile.role = role
-    profile.save()
-
-    return Response({
-        "name": user.first_name,
-        "email": user.email,
-        "role": profile.role,
-    })
 @api_view(["GET", "PUT"])
 @permission_classes([IsAuthenticated])
 def preferences_api(request):

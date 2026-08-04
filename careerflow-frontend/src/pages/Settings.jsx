@@ -34,33 +34,12 @@ function Settings() {
     const [showNotifications, setShowNotifications] =
   useState(false);
      const navigate = useNavigate();
-  const [profile, setProfile] = useState(() => {
-    const saved = localStorage.getItem("careerflow-user");
-
-    if (!saved) {
-      return {
-        name: "User",
-        email: "",
-        role: "Job Seeker",
-      };
-    }
-
-    try {
-      const parsed = JSON.parse(saved);
-
-      return {
-        name: parsed.name || "User",
-        email: parsed.email || "",
-        role: parsed.role || "Job Seeker",
-      };
-    } catch {
-      return {
-        name: "User",
-        email: "",
-        role: "Job Seeker",
-      };
-    }
-  });
+     
+  const [profile, setProfile] = useState({
+  name: "User",
+  email: "",
+  role: "Job Seeker",
+});
 
  useEffect(() => {
   async function loadProfile() {
@@ -469,12 +448,28 @@ function handleLogout() {
     "careerflow-authenticated"
   );
 
-    localStorage.removeItem(
+  localStorage.removeItem(
+    "careerflow-preferences"
+  );
+
+  localStorage.removeItem(
     "careerflow-resume-analysis"
   );
 
   localStorage.removeItem(
     "careerflow-resume-history"
+  );
+
+  localStorage.removeItem(
+    "careerflow-ai-chat-history"
+  );
+
+  localStorage.removeItem(
+    "careerflow-ai-messages"
+  );
+
+  localStorage.removeItem(
+    "careerflow-mock-interviews"
   );
 
   navigate("/login", {

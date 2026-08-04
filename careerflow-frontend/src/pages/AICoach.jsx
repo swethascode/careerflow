@@ -57,7 +57,30 @@ function AICoach() {
     const [topSearch, setTopSearch] = useState("");
 const [showNotifications, setShowNotifications] =
   useState(false);
-  const [user] = useState(() => {
+  const [user, setUser] = useState(() => {
+    useEffect(() => {
+  const savedUser = localStorage.getItem(
+    "careerflow-user"
+  );
+
+  if (!savedUser) {
+    setUser({
+      name: "User",
+      role: "Job Seeker",
+    });
+
+    return;
+  }
+
+  try {
+    setUser(JSON.parse(savedUser));
+  } catch {
+    setUser({
+      name: "User",
+      role: "Job Seeker",
+    });
+  }
+}, []);
     const savedUser = localStorage.getItem("careerflow-user");
 
     if (!savedUser) {

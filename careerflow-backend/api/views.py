@@ -310,31 +310,45 @@ def resume_analyses_api(request):
 def profile_api(request):
     user = request.user
 
-    if not user:
-        return Response(
-            {"message": "User not found."},
-            status=status.HTTP_404_NOT_FOUND,
-        )
+    profile, _ = UserProfile.objects.get_or_create(
+        user=user
+    )
 
     if request.method == "GET":
         return Response({
             "name": user.first_name or user.username,
             "email": user.email,
-            "role": getattr(user, "role", "Job Seeker"),
+            "role": profile.role or "Job Seeker",
         })
 
-    name = request.data.get("name", "").strip()
-    email = request.data.get("email", "").strip()
+    name = request.data.get(
+        "name",
+        ""
+    ).strip()
+
+    email = request.data.get(
+        "email",
+        ""
+    ).strip()
+
+    role = request.data.get(
+        "role",
+        "Job Seeker"
+    ).strip()
 
     if not name:
         return Response(
-            {"message": "Name is required."},
+            {
+                "message": "Name is required."
+            },
             status=status.HTTP_400_BAD_REQUEST,
         )
 
     if not email:
         return Response(
-            {"message": "Email is required."},
+            {
+                "message": "Email is required."
+            },
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -342,13 +356,13 @@ def profile_api(request):
     user.email = email
     user.save()
 
+    profile.role = role
+    profile.save()
+
     return Response({
         "name": user.first_name,
         "email": user.email,
-        "role": request.data.get(
-            "role",
-            "Job Seeker",
-        ),
+        "role": profile.role,
     })
 @api_view(["GET", "PUT"])
 def profile_api(request):

@@ -93,24 +93,54 @@ async function handleLogin(event) {
 
       return;
     }
+localStorage.removeItem("careerflow-user");
+localStorage.removeItem("careerflow-preferences");
+localStorage.removeItem("careerflow-ai-chat-history");
+localStorage.removeItem("careerflow-ai-messages");
+localStorage.removeItem("careerflow-mock-interviews");
+
 localStorage.setItem(
   "careerflow-token",
   data.token
 );
-    localStorage.setItem(
-      "careerflow-user",
-      JSON.stringify(data.user)
-    );
+
+const profileResponse = await fetch(
+  `${API_BASE_URL}/api/profile/`,
+  {
+    headers: {
+      Authorization: `Token ${data.token}`,
+    },
+  }
+);
+
+if (!profileResponse.ok) {
+  throw new Error(
+    "Could not load the user profile."
+  );
+}
+
+const profileData =
+  await profileResponse.json();
+
+localStorage.setItem(
+  "careerflow-user",
+  JSON.stringify({
+    name: profileData.name || "User",
+    email: profileData.email || "",
+    role: profileData.role || "Job Seeker",
+  })
+);
 
     localStorage.setItem(
       "careerflow-authenticated",
       "true"
     );
 
-    navigate("/dashboard", {
+navigate("/dashboard", {
       replace: true,
     });
-  } catch (error) {
+
+      } catch (error) {
     console.error(error);
 
     setError(

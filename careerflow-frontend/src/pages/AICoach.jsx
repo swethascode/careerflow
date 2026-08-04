@@ -57,48 +57,26 @@ function AICoach() {
     const [topSearch, setTopSearch] = useState("");
 const [showNotifications, setShowNotifications] =
   useState(false);
-  const [user, setUser] = useState(() => {
-    useEffect(() => {
-  const savedUser = localStorage.getItem(
+  const [user] = useState(() => {
+     const savedUser = localStorage.getItem(
     "careerflow-user"
   );
 
   if (!savedUser) {
-    setUser({
+    return {
       name: "User",
       role: "Job Seeker",
-    });
-
-    return;
+    };
   }
-
-  try {
+     try {
     setUser(JSON.parse(savedUser));
   } catch {
-    setUser({
+    return {
       name: "User",
       role: "Job Seeker",
-    });
+    };
   }
-}, []);
-    const savedUser = localStorage.getItem("careerflow-user");
-
-    if (!savedUser) {
-      return {
-        name: "User",
-        role: "Job Seeker",
-      };
-    }
-
-    try {
-      return JSON.parse(savedUser);
-    } catch {
-      return {
-        name: "User",
-        role: "Job Seeker",
-      };
-    }
-  });
+});
 
   const [message, setMessage] = useState("");
   const navigate = useNavigate();

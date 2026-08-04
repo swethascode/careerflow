@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 
 import "./AICoach.css";
+import { API_BASE_URL } from "../api";
 
 const careerTips = [
   "Tailor your resume for each application and mirror the important keywords from the job description.",
@@ -57,26 +58,60 @@ function AICoach() {
     const [topSearch, setTopSearch] = useState("");
 const [showNotifications, setShowNotifications] =
   useState(false);
-  const [user] = useState(() => {
-     const savedUser = localStorage.getItem(
-    "careerflow-user"
-  );
-
-  if (!savedUser) {
-    return {
-      name: "User",
-      role: "Job Seeker",
-    };
-  }
-     try {
-    setUser(JSON.parse(savedUser));
-  } catch {
-    return {
-      name: "User",
-      role: "Job Seeker",
-    };
-  }
+ const [user, setUser] = useState({
+  name: "User",
+  email: "",
+  role: "Job Seeker",
 });
+useEffect(() => {
+  async function loadCurrentUser() {
+    const token = localStorage.getItem(
+      "careerflow-token"
+    );
+
+    if (!token) return;
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/profile/`,
+        {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "Could not load current user."
+        );
+      }
+
+      const data = await response.json();
+
+      const currentUser = {
+        name: data.name || "User",
+        email: data.email || "",
+        role: data.role || "Job Seeker",
+      };
+
+      setUser(currentUser);
+
+      localStorage.setItem(
+        "careerflow-user",
+        JSON.stringify(currentUser)
+      );
+    } catch (error) {
+      console.error(
+        "AI Coach profile load failed:",
+        error
+      );
+    }
+  }
+
+  loadCurrentUser();
+}, []);
+
 
   const [message, setMessage] = useState("");
   const navigate = useNavigate();

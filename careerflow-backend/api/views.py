@@ -209,6 +209,7 @@ def application_detail_api(request, pk):
         status=status.HTTP_204_NO_CONTENT
     )
 @api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated])
 def interviews_api(request):
     if request.method == "GET":
         interviews = Interview.objects.filter(user=request.user).order_by(
@@ -329,7 +330,7 @@ def profile_api(request):
     email = request.data.get(
         "email",
         ""
-    ).strip()
+     ).strip().lower()
 
     role = request.data.get(
         "role",
@@ -349,6 +350,12 @@ def profile_api(request):
             {
                 "message": "Email is required."
             },
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if User.objects.filter(email__iexact=email).exclude(pk=user.pk).exists():
+        return Response(
+            {"message":"This email is already used by another account."},
             status=status.HTTP_400_BAD_REQUEST,
         )
 

@@ -4,7 +4,6 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
@@ -34,6 +33,20 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+// The first page: go to the dashboard if logged in, otherwise to login
+function StartPage() {
+  const token = localStorage.getItem(
+    "careerflow-token"
+  );
+
+  return (
+    <Navigate
+      to={token ? "/dashboard" : "/login"}
+      replace
+    />
+  );
+}
+
 function App() {
   return (
     <Routes>
@@ -42,7 +55,7 @@ function App() {
 
       <Route
         path="/"
-        element={<Home />}
+        element={<StartPage />}
       />
 
       <Route

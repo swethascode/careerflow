@@ -9,3 +9,8 @@ media/
 
 careerflow-backend/staticfiles/
 careerflow-frontend/dist/
+
+# Archives and the extra copy of this project
+*.rar
+*.zip
+/CareerFlow/

@@ -21,6 +21,12 @@ urlpatterns = [
     ),
 
     path(
+        "demo-login/",
+        views.demo_login_api,
+        name="demo_login_api",
+    ),
+
+    path(
         "applications/",
         views.applications_api,
         name="applications_api",

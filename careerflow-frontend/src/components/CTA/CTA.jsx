@@ -7,8 +7,7 @@ function CTA() {
       <div>
         <h2>Ready to take control of your career?</h2>
         <p>
-          Join thousands of professionals who are building their future with
-          CareerFlow.
+          Keep your applications, interviews and resume in one place.
         </p>
       </div>
 

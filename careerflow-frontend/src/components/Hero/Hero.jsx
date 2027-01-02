@@ -36,15 +36,6 @@ function Hero() {
           </button>
         </div>
 
-        <div className="hero__trust">
-          <div className="hero__avatars">
-            <span>👤</span>
-            <span>👤</span>
-            <span>👤</span>
-          </div>
-
-          <p>Trusted by 10,000+ ambitious professionals</p>
-        </div>
       </div>
 
       <Dashboard />

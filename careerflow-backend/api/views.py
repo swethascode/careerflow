@@ -1,4 +1,7 @@
+from datetime import timedelta
+
 from django.contrib.auth.models import User
+from django.utils import timezone
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
@@ -463,3 +466,57 @@ def reset_account_api(request):
         {"message": "CareerFlow account reset successfully."},
         status=status.HTTP_200_OK,
     )
+
+
+# Opens a shared demo account, so visitors can try the app without signing up.
+# The sample data is reset each time someone starts the demo.
+@api_view(["POST"])
+def demo_login_api(request):
+    user, created = User.objects.get_or_create(username="demo")
+
+    if created:
+        # No one can log in to this account with a password
+        user.set_unusable_password()
+
+    user.first_name = "Demo User"
+    user.email = "demo@careerflow.example"
+    user.save()
+
+    UserProfile.objects.update_or_create(
+        user=user,
+        defaults={"role": "Full Stack Developer"},
+    )
+
+    # Remove what the last visitor added, then add the sample data
+    Interview.objects.filter(user=user).delete()
+    Application.objects.filter(user=user).delete()
+    ResumeAnalysis.objects.filter(user=user).delete()
+
+    samples = [
+        ("Sample Software", "React Developer", "Applied"),
+        ("Example Web Studio", "Junior Web Developer", "In Review"),
+        ("Demo Tech", "Python Developer", "Interview"),
+        ("Test Systems", "Full Stack Trainee", "Offer"),
+    ]
+
+    for company, role, application_status in samples:
+        application = Application.objects.create(
+            user=user,
+            company=company,
+            role=role,
+            status=application_status,
+        )
+
+        if application_status == "Interview":
+            Interview.objects.create(
+                user=user,
+                application=application,
+                company=company,
+                role=role,
+                scheduled_at=timezone.now() + timedelta(days=3),
+                platform="Google Meet",
+            )
+
+    token, _ = Token.objects.get_or_create(user=user)
+
+    return Response({"token": token.key})
